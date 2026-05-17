@@ -1,0 +1,293 @@
+[
+    {
+        "id": "iv_tab1",
+        "type": "ui-tab",
+        "name": "Image Viewer",
+        "icon": "mdi-image-multiple",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "iv_base1",
+        "type": "ui-base",
+        "name": "Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false
+    },
+    {
+        "id": "iv_page1",
+        "type": "ui-page",
+        "name": "Examples",
+        "ui": "iv_base1",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "iv_theme1",
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "iv_theme1",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "iv_group_single",
+        "type": "ui-group",
+        "name": "Single Image",
+        "page": "iv_page1",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "iv_group_gallery",
+        "type": "ui-group",
+        "name": "Gallery (Multiple Images)",
+        "page": "iv_page1",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "iv_group_strip",
+        "type": "ui-group",
+        "name": "Horizontal Strip",
+        "page": "iv_page1",
+        "width": 12,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "iv_inject_single",
+        "type": "inject",
+        "z": "iv_flow1",
+        "name": "Load single image",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "{\"src\":\"https://picsum.photos/id/1015/1600/1000\",\"title\":\"Mountain Lake\",\"description\":\"A serene mountain lake at sunrise.\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 80,
+        "wires": [
+            [
+                "iv_viewer_single"
+            ]
+        ]
+    },
+    {
+        "id": "iv_viewer_single",
+        "type": "ui-image-viewer",
+        "z": "iv_flow1",
+        "name": "Single image",
+        "group": "iv_group_single",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "layout": "single",
+        "thumbSize": 120,
+        "showTitles": true,
+        "showCaptions": true,
+        "animation": "fade",
+        "theme": "dark",
+        "control": "page,zoom,fullscreen,autofit,close",
+        "autoOpen": false,
+        "emptyText": "No image to display",
+        "x": 460,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "iv_inject_gallery",
+        "type": "inject",
+        "z": "iv_flow1",
+        "name": "Load 4 images",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "[{\"src\":\"https://picsum.photos/id/1015/1600/1000\",\"title\":\"Lake\",\"description\":\"Mountain lake at sunrise\"},{\"src\":\"https://picsum.photos/id/1016/1600/1000\",\"title\":\"Forest\",\"description\":\"Deep green forest\"},{\"src\":\"https://picsum.photos/id/1018/1600/1000\",\"title\":\"Valley\",\"description\":\"Foggy valley view\"},{\"src\":\"https://picsum.photos/id/1019/1600/1000\",\"title\":\"Coast\",\"description\":\"Rocky coastline\"}]",
+        "payloadType": "json",
+        "x": 170,
+        "y": 160,
+        "wires": [
+            [
+                "iv_viewer_gallery"
+            ]
+        ]
+    },
+    {
+        "id": "iv_viewer_gallery",
+        "type": "ui-image-viewer",
+        "z": "iv_flow1",
+        "name": "Gallery",
+        "group": "iv_group_gallery",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "layout": "grid",
+        "thumbSize": 120,
+        "showTitles": true,
+        "showCaptions": true,
+        "animation": "slide",
+        "theme": "dark",
+        "control": "page,zoom,fullscreen,autofit,close",
+        "autoOpen": false,
+        "emptyText": "No image to display",
+        "x": 450,
+        "y": 160,
+        "wires": [
+            [
+                "iv_debug"
+            ]
+        ]
+    },
+    {
+        "id": "iv_inject_strip",
+        "type": "inject",
+        "z": "iv_flow1",
+        "name": "Load strip",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "[\"https://picsum.photos/id/237/1200/800\",\"https://picsum.photos/id/238/1200/800\",\"https://picsum.photos/id/239/1200/800\",\"https://picsum.photos/id/240/1200/800\",\"https://picsum.photos/id/241/1200/800\",\"https://picsum.photos/id/242/1200/800\"]",
+        "payloadType": "json",
+        "x": 160,
+        "y": 240,
+        "wires": [
+            [
+                "iv_viewer_strip"
+            ]
+        ]
+    },
+    {
+        "id": "iv_viewer_strip",
+        "type": "ui-image-viewer",
+        "z": "iv_flow1",
+        "name": "Strip",
+        "group": "iv_group_strip",
+        "order": 1,
+        "width": 12,
+        "height": 3,
+        "layout": "strip",
+        "thumbSize": 100,
+        "showTitles": false,
+        "showCaptions": false,
+        "animation": "fade",
+        "theme": "white",
+        "control": "page,zoom,fullscreen,autofit,close",
+        "autoOpen": false,
+        "emptyText": "No image to display",
+        "x": 440,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "iv_inject_open",
+        "type": "inject",
+        "z": "iv_flow1",
+        "name": "Open lightbox via msg.action",
+        "props": [
+            {
+                "p": "action",
+                "v": "open",
+                "vt": "str"
+            },
+            {
+                "p": "index",
+                "v": "2",
+                "vt": "num"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "topic": "",
+        "x": 200,
+        "y": 320,
+        "wires": [
+            [
+                "iv_viewer_gallery"
+            ]
+        ]
+    },
+    {
+        "id": "iv_debug",
+        "type": "debug",
+        "z": "iv_flow1",
+        "name": "Viewer events",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "complete": "payload",
+        "x": 660,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "iv_flow1",
+        "type": "tab",
+        "label": "Image Viewer Example",
+        "disabled": false,
+        "info": "Demonstrates the ui-image-viewer node with a single image, a gallery, a strip and an action-triggered lightbox opening."
+    }
+]

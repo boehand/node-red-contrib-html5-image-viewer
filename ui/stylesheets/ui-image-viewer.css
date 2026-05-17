@@ -1,0 +1,122 @@
+.ui-image-viewer {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.ui-image-viewer__empty {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-style: italic;
+    padding: 8px;
+    text-align: center;
+}
+
+/* --- Single image layout --- */
+.ui-image-viewer__single {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    cursor: zoom-in;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.ui-image-viewer__single-img {
+    flex: 1 1 auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: block;
+}
+
+.ui-image-viewer__caption {
+    padding: 4px 6px;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.2;
+}
+
+.ui-image-viewer__title {
+    font-weight: 600;
+}
+
+.ui-image-viewer__description {
+    color: #666;
+    font-size: 0.78rem;
+}
+
+/* --- Gallery layouts --- */
+.ui-image-viewer__gallery {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 4px;
+    gap: 6px;
+    align-content: flex-start;
+}
+
+.ui-image-viewer__gallery--grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.ui-image-viewer__gallery--strip {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.ui-image-viewer__thumb {
+    position: relative;
+    flex: 0 0 auto;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #f0f0f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease;
+}
+
+.ui-image-viewer__thumb:hover {
+    transform: scale(1.03);
+}
+
+.ui-image-viewer__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ui-image-viewer__thumb-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3px 6px;
+    color: #fff;
+    font-size: 0.72rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Theme tweaks for the embedded thumbnails. The lightbox itself
+   is themed via Spotlight's own `theme` option. */
+.theme-white .ui-image-viewer__thumb {
+    background: #fafafa;
+}

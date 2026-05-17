@@ -1,0 +1,7 @@
+node_modules/
+ui/dist/
+resources/*.map
+.DS_Store
+*.log
+.vscode/
+.idea/

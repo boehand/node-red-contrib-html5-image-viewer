@@ -1,0 +1,168 @@
+<script type="text/javascript">
+    RED.nodes.registerType('ui-image-viewer', {
+        category: RED._('@flowfuse/node-red-dashboard/ui-base:ui-base.label.category'),
+        color: RED._('@flowfuse/node-red-dashboard/ui-base:ui-base.colors.medium'),
+        defaults: {
+            name: { value: '' },
+            group: { type: 'ui-group', required: true },
+            order: { value: 0 },
+            width: {
+                value: 6,
+                validate: function (v) {
+                    const width = v || 0
+                    const currentGroup = $('#node-input-group').val() || this.group
+                    const groupNode = RED.nodes.node(currentGroup)
+                    const valid = !groupNode || +width <= +groupNode.width
+                    $('#node-input-size').toggleClass('input-error', !valid)
+                    return valid
+                }
+            },
+            height: { value: 4 },
+            layout: { value: 'grid' },
+            thumbSize: { value: 120, validate: RED.validators.number() },
+            showTitles: { value: true },
+            showCaptions: { value: true },
+            animation: { value: 'fade' },
+            theme: { value: 'dark' },
+            control: { value: 'page,zoom,fullscreen,autofit,close' },
+            autoOpen: { value: false },
+            emptyText: { value: 'No image to display' }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'font-awesome/fa-image',
+        paletteLabel: 'image viewer',
+        label: function () {
+            return this.name || 'image viewer'
+        },
+        oneditprepare: function () {
+            $('#node-input-size').elementSizer({
+                width: '#node-input-width',
+                height: '#node-input-height',
+                group: '#node-input-group'
+            })
+        }
+    })
+</script>
+
+<script type="text/html" data-template-name="ui-image-viewer">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-group"><i class="fa fa-table"></i> Group</label>
+        <input type="text" id="node-input-group">
+    </div>
+    <div class="form-row">
+        <label><i class="fa fa-object-group"></i> Size</label>
+        <input type="hidden" id="node-input-width">
+        <input type="hidden" id="node-input-height">
+        <button class="editor-button" id="node-input-size"></button>
+    </div>
+    <hr>
+    <div class="form-row">
+        <label for="node-input-layout"><i class="fa fa-th"></i> Layout</label>
+        <select id="node-input-layout" style="width:70%">
+            <option value="grid">Grid (multiple images)</option>
+            <option value="single">Single image (cover)</option>
+            <option value="strip">Horizontal strip</option>
+            <option value="hidden">Hidden (open via msg)</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-thumbSize"><i class="fa fa-arrows-alt"></i> Thumb size</label>
+        <input type="number" id="node-input-thumbSize" min="40" max="400" style="width:80px"> px
+    </div>
+    <div class="form-row">
+        <label for="node-input-showTitles" style="width:auto">
+            <input type="checkbox" id="node-input-showTitles" style="display:inline-block; width:auto; vertical-align:top;">
+            Show image titles
+        </label>
+    </div>
+    <div class="form-row">
+        <label for="node-input-showCaptions" style="width:auto">
+            <input type="checkbox" id="node-input-showCaptions" style="display:inline-block; width:auto; vertical-align:top;">
+            Show image captions
+        </label>
+    </div>
+    <div class="form-row">
+        <label for="node-input-autoOpen" style="width:auto">
+            <input type="checkbox" id="node-input-autoOpen" style="display:inline-block; width:auto; vertical-align:top;">
+            Auto-open viewer when new images arrive
+        </label>
+    </div>
+    <hr>
+    <div class="form-row">
+        <label for="node-input-theme"><i class="fa fa-paint-brush"></i> Theme</label>
+        <select id="node-input-theme" style="width:70%">
+            <option value="dark">Dark</option>
+            <option value="white">White</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-animation"><i class="fa fa-magic"></i> Animation</label>
+        <select id="node-input-animation" style="width:70%">
+            <option value="fade">Fade</option>
+            <option value="slide">Slide</option>
+            <option value="scale">Scale</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-control"><i class="fa fa-sliders"></i> Controls</label>
+        <input type="text" id="node-input-control" placeholder="page,zoom,fullscreen,autofit,close">
+    </div>
+    <div class="form-row">
+        <label for="node-input-emptyText"><i class="fa fa-comment-o"></i> Empty text</label>
+        <input type="text" id="node-input-emptyText" placeholder="No image to display">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="ui-image-viewer">
+    <p>A Dashboard 2.0 widget that displays a single image or a gallery of multiple
+    images. Click an image to open a full-screen lightbox viewer powered by
+    <a href="https://github.com/nextapps-de/spotlight" target="_blank">Spotlight.js</a>
+    with pan, zoom, fullscreen and slideshow controls.</p>
+
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string | object | array | buffer</span></dt>
+        <dd>The image(s) to display. Supported formats:
+            <ul>
+                <li><b>String</b> &mdash; an http(s) URL or a <code>data:</code> URI.</li>
+                <li><b>Buffer</b> &mdash; raw image bytes; converted to a data URI
+                    using <code>msg.contentType</code> if provided (defaults to
+                    <code>image/jpeg</code>).</li>
+                <li><b>Object</b> &mdash; <code>{ src, title?, description? }</code>.</li>
+                <li><b>Array</b> &mdash; a list of any of the above to build a gallery.</li>
+            </ul>
+        </dd>
+        <dt class="optional">contentType <span class="property-type">string</span></dt>
+        <dd>MIME type used when <code>payload</code> is a Buffer. Defaults to
+            <code>image/jpeg</code>.</dd>
+        <dt class="optional">action <span class="property-type">string</span></dt>
+        <dd>Send <code>"open"</code> to open the lightbox, <code>"close"</code> to close it,
+            or <code>"clear"</code> to remove all images. May be combined with a
+            new <code>payload</code>. An optional numeric <code>index</code>
+            selects the initial slide.</dd>
+        <dt class="optional">ui_update <span class="property-type">object</span></dt>
+        <dd>Override widget settings at runtime. Any of: <code>layout</code>,
+            <code>thumbSize</code>, <code>showTitles</code>, <code>showCaptions</code>,
+            <code>animation</code>, <code>theme</code>, <code>autoOpen</code>,
+            <code>control</code>.</dd>
+    </dl>
+
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Emitted when the user interacts with the viewer (open, close, change
+            slide, click image). Contains <code>event</code> and
+            <code>index</code> plus the active image's metadata.</dd>
+    </dl>
+
+    <h3>Details</h3>
+    <p>Set <b>Layout</b> to <i>Grid</i> for a thumbnail gallery, <i>Single</i>
+    for a single embedded image, <i>Strip</i> for a horizontally scrollable row
+    of thumbnails, or <i>Hidden</i> if you only want the lightbox to open via
+    an <code>action: "open"</code> message.</p>
+</script>
